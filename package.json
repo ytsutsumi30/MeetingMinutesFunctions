@@ -4,7 +4,7 @@
   "description": "Teams Meeting Transcript webhook receiver",
   "scripts": {
     "start": "func start",
-    "test": "echo \"todo\"",
+    "test": "node --test",
     "deploy": "func azure functionapp publish $FUNCTION_APP_NAME"
   },
   "dependencies": {
