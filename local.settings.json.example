@@ -1,0 +1,27 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage":            "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME":       "node",
+    "FUNCTIONS_EXTENSION_VERSION":    "~4",
+    "WEBSITE_NODE_DEFAULT_VERSION":   "~20",
+
+    "_comment_storage":               "ローカル: Azurite (UseDevelopmentStorage=true) / 本番: 接続文字列",
+    "AZURE_STORAGE_CONNECTION_STRING":"UseDevelopmentStorage=true",
+    "AZURE_QUEUE_NAME":               "minutes-jobs",
+    "AZURE_BLOB_CONTAINER":           "transcripts",
+
+    "_comment_graph":                 "Azure AD App Registration から取得",
+    "MS_TENANT_ID":                   "00000000-0000-0000-0000-000000000000",
+    "MS_CLIENT_ID":                   "00000000-0000-0000-0000-000000000000",
+    "MS_CLIENT_SECRET":               "DUMMY-FOR-LOCAL",
+
+    "_comment_webhook":               "Microsoft Graph subscription の clientState 検証用",
+    "WEBHOOK_CLIENT_STATE":           "long-random-string-for-validation"
+  },
+  "Host": {
+    "LocalHttpPort": 7071,
+    "CORS":          "*",
+    "CORSCredentials": false
+  }
+}

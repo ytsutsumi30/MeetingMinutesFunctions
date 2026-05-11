@@ -1,0 +1,24 @@
+{
+  "bindings": [
+    {
+      "authLevel": "anonymous",
+      "type":      "httpTrigger",
+      "direction": "in",
+      "name":      "req",
+      "methods":   ["get", "post"],
+      "route":     "notifications"
+    },
+    {
+      "type":      "http",
+      "direction": "out",
+      "name":      "res"
+    },
+    {
+      "type":      "queue",
+      "direction": "out",
+      "name":      "outputQueueItem",
+      "queueName": "minutes-jobs",
+      "connection":"AZURE_STORAGE_CONNECTION_STRING"
+    }
+  ]
+}

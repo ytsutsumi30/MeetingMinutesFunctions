@@ -1,0 +1,9 @@
+node_modules/
+local.settings.json
+.azure/
+.vscode/
+*.log
+azurite-data/
+__azurite_db_*.json
+__blobstorage__/
+__queuestorage__/

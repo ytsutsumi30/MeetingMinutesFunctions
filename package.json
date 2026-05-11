@@ -1,0 +1,21 @@
+{
+  "name": "meeting-minutes-webhook",
+  "version": "0.1.0",
+  "description": "Teams Meeting Transcript webhook receiver",
+  "scripts": {
+    "start": "func start",
+    "test": "echo \"todo\"",
+    "deploy": "func azure functionapp publish $FUNCTION_APP_NAME"
+  },
+  "dependencies": {
+    "@azure/functions": "^4.5.0",
+    "@azure/identity": "^4.4.0",
+    "@azure/storage-blob": "^12.24.0",
+    "@azure/storage-queue": "^12.23.0",
+    "@microsoft/microsoft-graph-client": "^3.0.7",
+    "axios": "^1.7.0"
+  },
+  "devDependencies": {
+    "azure-functions-core-tools": "^4.0.0"
+  }
+}
