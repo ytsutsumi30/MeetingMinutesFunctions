@@ -34,6 +34,41 @@ test("returns validation token as plain text", async () => {
   assert.equal(context.bindings.outputQueueItem, undefined);
 });
 
+test("rejects notifications when WEBHOOK_CLIENT_STATE is not configured", async (t) => {
+  const oldClientState = process.env.WEBHOOK_CLIENT_STATE;
+  delete process.env.WEBHOOK_CLIENT_STATE;
+  t.after(() => {
+    if (oldClientState === undefined) {
+      delete process.env.WEBHOOK_CLIENT_STATE;
+    } else {
+      process.env.WEBHOOK_CLIENT_STATE = oldClientState;
+    }
+  });
+
+  const context = createContext();
+
+  await notifications(context, {
+    query: {},
+    body: {
+      value: [
+        {
+          clientState: undefined,
+          changeType: "created",
+          resource: "communications/onlineMeetings('meeting-123')/transcripts('transcript-456')"
+        }
+      ]
+    }
+  });
+
+  assert.equal(context.res.status, 500);
+  assert.deepEqual(context.res.body, {
+    ok: false,
+    error: "WEBHOOK_CLIENT_STATE is not configured"
+  });
+  assert.equal(context.bindings.outputQueueItem, undefined);
+  assert.equal(context.warnings.length, 1);
+});
+
 test("queues valid Teams transcript notifications", async (t) => {
   const oldClientState = process.env.WEBHOOK_CLIENT_STATE;
   process.env.WEBHOOK_CLIENT_STATE = "expected-state";

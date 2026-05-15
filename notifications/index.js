@@ -18,7 +18,20 @@ module.exports = async function (context, req) {
   }
 
   // ── 2. 通知受信 ──
-  const expectedClientState = process.env.WEBHOOK_CLIENT_STATE;
+  const expectedClientState = String(process.env.WEBHOOK_CLIENT_STATE || "").trim();
+  if (!expectedClientState) {
+    context.log.warn("[notifications] WEBHOOK_CLIENT_STATE is not configured; rejecting notification request");
+    context.res = {
+      status: 500,
+      headers: { "Content-Type": "application/json" },
+      body: {
+        ok: false,
+        error: "WEBHOOK_CLIENT_STATE is not configured"
+      }
+    };
+    return;
+  }
+
   const notifications = req.body?.value || [];
   context.log(`[notifications] received ${notifications.length} events`);
 
